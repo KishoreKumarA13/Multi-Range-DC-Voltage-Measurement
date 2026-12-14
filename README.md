@@ -9,13 +9,25 @@
 
 ## Project overview
 
-This project explores a non-inverting LM741 amplifier used to condition DC input voltages for measurement. The revised design targets a **10 V output at full scale** for each selectable range, reducing the output swing required from the amplifier.
+
+
+This project explores an LM741-based DC voltage measurement circuit. The repository includes the original prototype and a proposed redesign targeting a **10 V output at full scale** for each selectable range. The redesign has not yet been simulated or rebuilt.
+
+## Original prototype
+
+
+
+These images show the original circuit and hardware prototype.
+
+![Original circuit schematic](images/circuit_diagram.jpeg)
+
+![Original hardware setup](images/hardware_setup.jpg)
+
+## Proposed redesign — not yet built or validated
+
+The following schematic is a conceptual redesign proposal, not a depiction of the original hardware and not a Proteus project.
 
 ![Proposed revised LM741 range schematic](images/circuit_diagram_revised.svg)
-
-![Original hardware prototype](images/hardware_setup.jpg)
-
-The hardware photograph and renamed legacy schematic show the earlier prototype. The revised schematic is a conceptual drawing, not a Proteus project.
 
 ## Design challenge and proposed fix
 
@@ -79,7 +91,7 @@ These readings belong to the original gain network and **do not validate the rev
 | 10 V | 1.000 V | 1.98 V | 2.00 V | 1.00% |
 | 13 V | 1.000 V | 1.77 V | 1.77 V | 1.13% |
 
-*The 1 V hardware input is changed from 0.000 V to 0.100 V based on the matching output/gain; confirm against lab notes. The reported 13 V error cannot be recalculated from rounded values; confirm against raw readings.
+*Verify the 1 V input and reported 13 V error against the original lab records.
 
 ## Revised validation plan
 
