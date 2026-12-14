@@ -1,5 +1,7 @@
 # Multi-Range DC Voltage Measurement Using LM741
 
+**Project period:** April 2025  
+
 **Course:** Electronics for Analog Signal Processing – 2  
 **Project type:** Hardware mini project
 
