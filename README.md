@@ -1,240 +1,132 @@
-# Multi-Range DC Voltage Measurement Circuit Using LM741
+# Multi-Range DC Voltage Measurement Using LM741
 
-## 📌 Project Overview
+**Course:** Electronics for Analog Signal Processing – 2  
+**Project type:** Hardware mini project
 
-This project presents the design and implementation of a **Multi-Range DC Voltage Measurement Circuit using an LM741 (IC 741) operational amplifier**.
+> **Design status:** The repository contains the original 1 V / 5 V / 10 V / 13 V prototype material. The revised 1 V / 2 V / 5 V / 10 V gain plan below is a redesign proposal; it has not yet been simulated or rebuilt. Treat the updated schematic as a design reference until the revised circuit is validated.
 
-The circuit uses a non-inverting amplifier configuration with negative feedback and provides selectable voltage measurement ranges of:
+## Project overview
 
-* **1 V**
-* **5 V**
-* **10 V**
-* **13 V**
+This project explores a non-inverting LM741 amplifier used to condition DC input voltages for measurement. The revised design targets a **10 V output at full scale** for each selectable range, reducing the output swing required from the amplifier.
 
-A rotary selector switch is used to select different gain-setting resistors, allowing the circuit to operate in different measurement ranges.
+![Proposed revised LM741 range schematic](images/circuit_diagram_revised.svg)
 
-The circuit was validated through both **Proteus simulation** and **hardware implementation**.
+![Original hardware prototype](images/hardware_setup.jpg)
 
----
+The hardware photograph and renamed legacy schematic show the earlier prototype. The revised schematic is a conceptual drawing, not a Proteus project.
 
-## 🎯 Aim
+## Design challenge and proposed fix
 
-To design and implement a multi-range DC voltage measurement circuit using an operational amplifier (IC 741) in a non-inverting configuration with negative feedback, providing selectable measurement ranges of **1 V, 5 V, 10 V and 13 V**, and to validate the circuit through simulation and hardware testing.
+The original design used gains of 11.00, 2.43, 2.00 and 1.77 for 1 V, 5 V, 10 V and 13 V ranges. At full scale, those settings require approximately 11 V, 12.14 V, 20 V and 23.0 V at the output. With ±15 V supplies, the LM741 output swing is specified around ±12 V minimum and ±14 V typical under the datasheet's stated load conditions. The 20 V and 23 V targets exceed the available positive swing. The 5 V target slightly exceeds the ±12 V minimum swing specification, although it is below the ±14 V typical value; actual clipping depends on load and device. See the [TI LM741 datasheet](https://www.ti.com/lit/ds/symlink/lm741.pdf).
 
----
+The redesign uses one 10 V full-scale output target:
 
-## 🛠️ Components Required
+| Input range | Target gain | Rf | Rg (nominal) | Ideal Vout at full scale |
+| --- | ---: | ---: | ---: | ---: |
+| 1 V | 10 | 10 kΩ | ≈1.111 kΩ (1 kΩ + trim) | 10 V |
+| 2 V | 5 | 10 kΩ | 2.50 kΩ (trim-adjusted) | 10 V |
+| 5 V | 2 | 10 kΩ | 10.0 kΩ | 10 V |
+| 10 V | 1 | 10 kΩ | Open (follower configuration) | 10 V |
 
-| Component              | Specification            |    Quantity |
-| ---------------------- | ------------------------ | ----------: |
-| Operational Amplifier  | IC 741                   |           1 |
-| Potentiometer          | 10 kΩ                    |           1 |
-| Resistor (R2)          | 15 kΩ                    |           1 |
-| Feedback Resistor (R1) | 10 kΩ                    |           1 |
-| Gain-setting Resistors | 1 kΩ, 7 kΩ, 10 kΩ, 13 kΩ |      1 each |
-| Rotary Selector Switch | 4-position               |           1 |
-| Analog Voltmeter       | 0–20 V DC                |           1 |
-| DC Power Supply        | ±15 V, 1 A               |           1 |
-| Breadboard / PCB       | —                        |           1 |
-| Connecting Wires       | —                        | As required |
+For 1 V, adjust total Rg close to 1.111 kΩ for gain 10.00. Trim 2.50 kΩ as needed for tolerance. The LM741 is not rail-to-rail; keep load and supply within datasheet limits. To measure above 10 V, add a calculated input divider and include its ratio in calibration.
 
----
+## Working principle
 
-## ⚙️ Working Principle
-
-The circuit uses the **LM741 operational amplifier in a non-inverting configuration with negative feedback**.
-
-The DC input voltage is applied to the non-inverting terminal of the op-amp through resistor R2.
-
-The output is fed back to the inverting terminal through the feedback resistor R1. The inverting terminal is connected to ground through one of the selectable gain-setting resistors using the rotary switch.
-
-The closed-loop voltage gain of a non-inverting amplifier is:
-
-```text
-Av = 1 + Rf / Rg
-```
-
-where:
-
-* `Rf` = Feedback resistor (R1)
-* `Rg` = Selected gain-setting resistor
-
-The output voltage is:
-
-```text
+~~~text
+Av = 1 + (Rf / Rg)
 Vout = Av × Vin
-```
+~~~
 
-Changing the selected resistor changes the gain of the amplifier and therefore allows different voltage measurement ranges.
+A rotary selector chooses the gain-setting branch. In the 10 V range, the Rg branch is open so the amplifier operates at approximately unity gain. Calibrate resistor values and meter scale after rebuilding.
 
----
+## Components and pinout notes
 
-## 🔄 Measurement Ranges
+| Component | Revised design / prototype note | Quantity |
+| --- | --- | ---: |
+| Operational amplifier | LM741 / IC 741 | 1 |
+| Feedback resistor Rf | 10 kΩ | 1 |
+| Range-setting Rg | ≈1.111 kΩ, 2.50 kΩ trim, 10 kΩ, open | 1 selector set |
+| Rotary selector switch | Four positions | 1 |
+| Input adjustment potentiometer RV5 | 1 kΩ in existing schematic | 1 |
+| Input resistor R2 | 15 kΩ in existing schematic | 1 |
+| Meter | Digital multimeter, 0–20 V DC range (as shown in photo) | 1 |
+| DC supply | ±15 V | 1 |
+| Breadboard and wires | As required | — |
 
-| Range | Selected Resistor (Rg) |  Gain | Output Relation    |
-| ----- | ---------------------: | ----: | ------------------ |
-| 1 V   |                   1 kΩ | 11.00 | Vout = 11.00 × Vin |
-| 5 V   |                   7 kΩ |  2.43 | Vout = 2.43 × Vin  |
-| 10 V  |                  10 kΩ |  2.00 | Vout = 2.00 × Vin  |
-| 13 V  |                  13 kΩ |  1.77 | Vout = 1.77 × Vin  |
+The original report may list parts from the earlier design. It is kept as submitted; use this table for the proposed gain plan.
 
-The meter scale is calibrated for each selected range so that the amplified output corresponds to the actual input voltage range.
+## Original simulation and hardware readings
 
----
+These readings belong to the original gain network and **do not validate the revised design**. The 5 V, 10 V and 13 V rows used a 1 V input, so they do not show those ranges at full scale.
 
-## 🔌 Circuit Operation
+### Original simulation results
 
-1. The DC input voltage is applied using the potentiometer.
-2. The input is fed to the non-inverting terminal (pin 3) of the IC 741 through R2.
-3. The output is fed back to the inverting terminal (pin 2) through R1.
-4. The inverting terminal is connected to ground through one of the gain-setting resistors using the rotary switch.
-5. Negative feedback provides the required closed-loop voltage gain.
-6. Selecting different resistors changes the gain.
-7. The amplified output is measured using the analog voltmeter.
-8. Input voltage is varied and readings are recorded for each selected range.
+| Original range | Rg | Vin | Simulated Vout | Gain |
+| --- | ---: | ---: | ---: | ---: |
+| 1 V | 1 kΩ | 0.100 V | 1.10 V | 11.00 |
+| 5 V | 7 kΩ | 1.000 V | 2.43 V | 2.43 |
+| 10 V | 10 kΩ | 1.000 V | 2.00 V | 2.00 |
+| 13 V | 13 kΩ | 1.000 V | 1.77 V | 1.77 |
 
----
+### Original hardware results
 
-## 💻 Simulation
+| Original range | Applied Vin | Measured Vout | Calculated Vout | Reported error |
+| --- | ---: | ---: | ---: | ---: |
+| 1 V | 0.100 V* | 1.09 V | 1.10 V | 0.91% |
+| 5 V | 1.000 V | 2.41 V | 2.43 V | 0.82% |
+| 10 V | 1.000 V | 1.98 V | 2.00 V | 1.00% |
+| 13 V | 1.000 V | 1.77 V | 1.77 V | 1.13% |
 
-The circuit was simulated using **Proteus**.
+*The 1 V hardware input is changed from 0.000 V to 0.100 V based on the matching output/gain; confirm against lab notes. The reported 13 V error cannot be recalculated from rounded values; confirm against raw readings.
 
-The simulated output varied linearly with the input voltage for the selected ranges, and the obtained gains matched the theoretical calculations.
+## Revised validation plan
 
-### Simulation Results
+The revised circuit still needs Proteus simulation and bench testing. Record readings at 0%, 25%, 50%, 75% and 100% full scale in each range, then plot measured Vin versus Vout and calculate error.
 
-| Range |    Rg |     Vin | Simulated Vout |  Gain |
-| ----- | ----: | ------: | -------------: | ----: |
-| 1 V   |  1 kΩ | 0.100 V |         1.10 V | 11.00 |
-| 5 V   |  7 kΩ | 1.000 V |         2.43 V |  2.43 |
-| 10 V  | 10 kΩ | 1.000 V |         2.00 V |  2.00 |
-| 13 V  | 13 kΩ | 1.000 V |         1.77 V |  1.77 |
+| Range | Vin test points (0%, 25%, 50%, 75%, 100%) | Ideal Vout points |
+| --- | --- | --- |
+| 1 V | 0, 0.25, 0.50, 0.75, 1.00 V | 0, 2.5, 5.0, 7.5, 10 V |
+| 2 V | 0, 0.50, 1.00, 1.50, 2.00 V | 0, 2.5, 5.0, 7.5, 10 V |
+| 5 V | 0, 1.25, 2.50, 3.75, 5.00 V | 0, 2.5, 5.0, 7.5, 10 V |
+| 10 V | 0, 2.50, 5.00, 7.50, 10.00 V | 0, 2.5, 5.0, 7.5, 10 V |
 
----
+No revised measurements or plot are available yet. A Proteus project (.pdsprj) is not present; add the actual project after rebuilding and simulation.
 
-## 🔧 Hardware Implementation
+## Limitations and future work
 
-The circuit was implemented on a **breadboard** and tested using different voltage ranges.
+- LM741 output swing and input common-mode range limit the usable range.
+- Proposed resistor values, trim settings, and 10 V output target need simulation and bench validation.
+- Manual range selection is required; resistor tolerance and input offset affect accuracy.
+- The circuit measures DC only. Inputs above 10 V need a designed divider and recalibration.
+- A future Arduino or ESP32 with OLED and auto-ranging could be explored. Scale the input to the ADC's permitted voltage first.
 
-The measured output values showed good agreement with the theoretical/reference values.
+## Project structure
 
-### Hardware Results
-
-| Range | Applied Vin | Measured Vout | Calculated Vout | Error |
-| ----- | ----------: | ------------: | --------------: | ----: |
-| 1 V   |     0.000 V |        1.09 V |          1.10 V | 0.91% |
-| 5 V   |     1.000 V |        2.41 V |          2.43 V | 0.82% |
-| 10 V  |     1.000 V |        1.98 V |          2.00 V | 1.00% |
-| 13 V  |     1.000 V |        1.77 V |          1.77 V | 1.13% |
-
----
-
-## 📊 Results
-
-The multi-range DC voltage measurement circuit was successfully designed, implemented and tested.
-
-The circuit provided selectable measurement ranges of:
-
-```text
-1 V → 5 V → 10 V → 13 V
-```
-
-The simulation and hardware results confirmed the operation of the designed circuit.
-
----
-
-## ✅ Advantages
-
-* Simple and low-cost design
-* Selectable measurement ranges using a rotary switch
-* High input impedance
-* Good stability due to negative feedback
-* Easy calibration
-* Wide range of applications
-
----
-
-## ⚠️ Limitations
-
-* Accuracy depends on resistor tolerance and op-amp offset
-* Output is limited by the supply voltage and op-amp swing
-* Manual range selection is required
-* Suitable only for DC voltage measurement
-
----
-
-## 📍 Applications
-
-* Low-voltage DC measurement systems
-* Educational and laboratory measurement setups
-* Instrumentation and data acquisition systems
-* Analog signal conditioning applications
-
----
-
-## 📁 Project Structure
-
-```text
+~~~text
 Multi-Range-DC-Voltage-Measurement/
-│
 ├── README.md
-│
 ├── docs/
 │   └── Multi_Range_DC_Voltage_Measurement_Circuit_Report.pdf
-│
-├── circuit/
-│   └── circuit-diagram.png
-│
-├── simulation/
-│   ├── proteus-simulation.png
-│   └── Multi_Range_Voltage_Measurement.pdsprj
-│
-└── hardware/
-    ├── hardware-setup.jpg
-    ├── final-circuit.jpg
-    └── output-reading.jpg
-```
+└── images/
+    ├── circuit_diagram.jpeg                 # Original prototype schematic
+    ├── circuit_diagram_revised.svg          # Proposed redesign
+    └── hardware_setup.jpg                   # Original hardware prototype
+~~~
 
-*The files shown in the structure should be added only if they are available.*
+## Contributors
 
----
+**Kishore Kumar A**  
+Department of Instrumentation Engineering, Madras Institute of Technology, Anna University, Chennai
 
-## 👥 Project Contributors
+**Dravid Anand D**  
+Department of Instrumentation Engineering, Madras Institute of Technology, Anna University, Chennai
 
-### Kishore Kumar A
+**Project guide:** Dr. Sabitha Ramakrishnan, Department of Instrumentation Engineering, Anna University
 
-Department of Instrumentation Engineering
-Madras Institute of Technology Campus
-Anna University, Chennai
+## Project report
 
-### Dravid Anand D
+The submitted report is available at [docs/Multi_Range_DC_Voltage_Measurement_Circuit_Report.pdf](docs/Multi_Range_DC_Voltage_Measurement_Circuit_Report.pdf). It documents the original submission and has not been revised for this proposal.
 
-Department of Instrumentation Engineering
-Madras Institute of Technology Campus
-Anna University, Chennai
+## Project type
 
----
-
-## 👩‍🏫 Project Guide
-
-**Dr. Sabitha Ramakrishnan**
-Professor
-Department of Instrumentation Engineering
-Madras Institute of Technology Campus
-Anna University
-
----
-
-## 📄 Project Report
-
-The complete project report is available in the [`docs`](docs/) folder.
-
----
-
-## 🏷️ Project Type
-
-**Hardware Mini Project**
-
-**Subject:** Electronics for Analog Signal Processing – 2
-
-**Project:** Multi-Range DC Voltage Measurement Circuit Using LM741
+**Hardware Mini Project** for **Electronics for Analog Signal Processing – 2**.
