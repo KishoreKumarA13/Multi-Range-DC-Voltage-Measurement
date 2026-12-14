@@ -18,29 +18,31 @@
 <!-- Input and non-inverting amplifier -->
 <text x="80" y="330" class="label">DC input</text>
 <text x="80" y="360" class="small">Vin: 0–10 V</text>
-<text x="80" y="388" class="tiny">RV5 test pot: 1 kΩ</text>
 <circle cx="200" cy="365" r="7" fill="#167d63"/>
-<path d="M200 365 H280" class="wire"/>
-<rect x="280" y="345" width="150" height="40" rx="5" class="part"/>
-<text x="305" y="412" class="small">R2 = 15 kΩ</text>
-<path d="M430 365 H625" class="wire"/>
+<path d="M200 365 H225 M305 365 H350" class="wire"/>
+<rect x="225" y="345" width="80" height="40" rx="5" class="part"/>
+<path d="M235 365 H295 M265 330 L270 355 M270 355 L281 343" class="thin"/>
+<text x="225" y="412" class="small">RV5 = 1 kΩ</text>
+<rect x="350" y="345" width="140" height="40" rx="5" class="part"/>
+<text x="365" y="412" class="small">R2 = 15 kΩ</text>
+<path d="M490 365 H580 M612 365 H625" class="wire"/>
 <polygon points="625,305 625,505 930,405" class="op"/>
 <text x="700" y="410" class="label">LM741</text>
-<text x="588" y="372" class="label">+</text>
-<text x="588" y="452" class="label">−</text>
-<text x="935" y="412" class="small">Vout</text>
+<text x="590" y="372" class="label" font-weight="700">+</text>
+<text x="590" y="452" class="label" font-weight="700" font-size="25px">-</text>
+<text x="945" y="382" class="small" font-weight="700">Vout</text>
 <path d="M930 405 H1080" class="wire"/>
-<circle cx="1080" cy="365" r="7" fill="#167d63"/>
+<circle cx="1080" cy="405" r="7" fill="#167d63"/>
 <text x="745" y="255" class="small">+15 V supply (pin 7)</text>
 <path d="M780 270 V305" class="thin"/>
-<text x="745" y="548" class="small">−15 V supply (pin 4)</text>
-<path d="M780 505 V525" class="thin"/>
+<text x="645" y="590" class="small">−15 V supply (pin 4)</text>
+<path d="M625 505 V565" class="thin"/>
 
 <!-- Feedback resistor path -->
 <path d="M1080 405 V545 H870" class="wire"/>
 <rect x="700" y="525" width="170" height="40" rx="5" class="part"/>
 <text x="735" y="552" class="small">Rf = 10 kΩ</text>
-<path d="M700 545 H520 V445 H625" class="wire"/>
+<path d="M700 545 H520 V445 H580 M612 445 H625" class="wire"/>
 <circle cx="520" cy="445" r="7" fill="#167d63"/>
 <text x="525" y="435" class="tiny">inverting node</text>
 
