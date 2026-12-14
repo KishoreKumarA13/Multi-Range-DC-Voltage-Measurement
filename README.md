@@ -9,9 +9,7 @@
 
 ## Project overview
 
-
-
-This project explores an LM741-based DC voltage measurement circuit. The repository includes the original prototype and a proposed redesign targeting a **10 V output at full scale** for each selectable range. The redesign has not yet been simulated or rebuilt.
+This project explores an LM741-based DC voltage measurement circuit. The repository includes the original prototype and a proposed redesign targeting a **10 V output at full scale** for each selectable range.
 
 ## Original prototype
 
@@ -25,7 +23,7 @@ These images show the original circuit and hardware prototype.
 
 ## Proposed redesign — not yet built or validated
 
-The following schematic is a conceptual redesign proposal, not a depiction of the original hardware and not a Proteus project.
+This is a conceptual drawing, not a photo of the original hardware or a Proteus project. The input source connects directly to R2; keep Vin within the selected range.
 
 ![Proposed revised LM741 range schematic](images/circuit_diagram_revised.svg)
 
@@ -91,7 +89,7 @@ These readings belong to the original gain network and **do not validate the rev
 | 10 V | 1.000 V | 1.98 V | 2.00 V | 1.00% |
 | 13 V | 1.000 V | 1.77 V | 1.77 V | 1.13% |
 
-*Verify the 1 V input and reported 13 V error against the original lab records.
+*Original records unavailable; the 1 V input is inferred from the gain, and the 13 V error cannot be reproduced from the rounded values.*
 
 ## Revised validation plan
 
@@ -140,7 +138,3 @@ Department of Instrumentation Engineering, Madras Institute of Technology, Anna 
 ## Project report
 
 The submitted report is available at [docs/Multi_Range_DC_Voltage_Measurement_Circuit_Report.pdf](docs/Multi_Range_DC_Voltage_Measurement_Circuit_Report.pdf). It documents the original submission and has not been revised for this proposal.
-
-## Project type
-
-**Hardware Mini Project** for **Electronics for Analog Signal Processing – 2**.
