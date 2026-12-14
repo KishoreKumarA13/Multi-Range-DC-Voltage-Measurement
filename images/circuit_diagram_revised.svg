@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1080" viewBox="0 0 1800 1080">
+<rect width="1800" height="1080" fill="#ffffff"/>
+<style>
+ text{font-family:Arial,Helvetica,sans-serif;fill:#152238}
+ .title{font-size:38px;font-weight:700}.sub{font-size:21px;fill:#475569}
+ .label{font-size:21px}.small{font-size:18px}.tiny{font-size:16px}
+ .wire{stroke:#167d63;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ .thin{stroke:#167d63;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ .part{fill:#f8fafc;stroke:#334155;stroke-width:3}.op{fill:#eff6ff;stroke:#1e3a8a;stroke-width:4}
+ .panel{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}.accent{fill:#0f766e;font-weight:700}
+</style>
+<text x="70" y="72" class="title">LM741 Multi-Range DC Voltmeter — Revised Gain Design</text>
+<text x="70" y="112" class="sub">Target: 10 V output at full scale for each selected input range · ±15 V supply</text>
+<rect x="70" y="140" width="1660" height="62" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+<text x="95" y="178" class="label">Proposed redesign: re-simulate and bench-test this circuit before claiming the revised ranges are validated.</text>
+
+<!-- Input and non-inverting amplifier -->
+<text x="80" y="330" class="label">DC input</text>
+<text x="80" y="360" class="small">Vin: 0–10 V</text>
+<text x="80" y="388" class="tiny">RV5 test pot: 1 kΩ</text>
+<circle cx="200" cy="365" r="7" fill="#167d63"/>
+<path d="M200 365 H280" class="wire"/>
+<rect x="280" y="345" width="150" height="40" rx="5" class="part"/>
+<text x="305" y="412" class="small">R2 = 15 kΩ</text>
+<path d="M430 365 H625" class="wire"/>
+<polygon points="625,305 625,505 930,405" class="op"/>
+<text x="700" y="410" class="label">LM741</text>
+<text x="588" y="372" class="label">+</text>
+<text x="588" y="452" class="label">−</text>
+<text x="935" y="412" class="small">Vout</text>
+<path d="M930 405 H1080" class="wire"/>
+<circle cx="1080" cy="365" r="7" fill="#167d63"/>
+<text x="745" y="255" class="small">+15 V supply (pin 7)</text>
+<path d="M780 270 V305" class="thin"/>
+<text x="745" y="548" class="small">−15 V supply (pin 4)</text>
+<path d="M780 505 V525" class="thin"/>
+
+<!-- Feedback resistor path -->
+<path d="M1080 405 V545 H870" class="wire"/>
+<rect x="700" y="525" width="170" height="40" rx="5" class="part"/>
+<text x="735" y="552" class="small">Rf = 10 kΩ</text>
+<path d="M700 545 H520 V445 H625" class="wire"/>
+<circle cx="520" cy="445" r="7" fill="#167d63"/>
+<text x="525" y="435" class="tiny">inverting node</text>
+
+<!-- Rotary selector and Rg branches -->
+<text x="80" y="625" class="label">Four-position range selector</text>
+<text x="80" y="655" class="small">Wiper selects one Rg branch at a time;</text>
+<text x="80" y="682" class="small">the 10 V range selects the open contact.</text>
+<path d="M520 445 V650 H430" class="wire"/>
+<circle cx="430" cy="650" r="9" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+<!-- Selected wiper shown at 1 V position; dashed arms are alternate positions -->
+<path d="M430 650 L570 715" class="thin"/>
+<path d="M430 650 L570 785 M430 650 L570 855 M430 650 L570 925" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 8" fill="none"/>
+<circle cx="570" cy="715" r="7" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+<circle cx="570" cy="785" r="7" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+<circle cx="570" cy="855" r="7" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+<circle cx="570" cy="925" r="7" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+
+<path d="M570 715 H650" class="thin"/>
+<rect x="650" y="695" width="210" height="40" rx="4" class="part"/>
+<text x="675" y="722" class="small">Rg ≈ 1.111 kΩ*</text>
+<path d="M860 715 H1010 V855" class="thin"/>
+
+<path d="M570 785 H650" class="thin"/>
+<rect x="650" y="765" width="210" height="40" rx="4" class="part"/>
+<text x="675" y="792" class="small">Rg = 2.50 kΩ</text>
+<path d="M860 785 H1010" class="thin"/>
+
+<path d="M570 855 H650" class="thin"/>
+<rect x="650" y="835" width="210" height="40" rx="4" class="part"/>
+<text x="675" y="862" class="small">Rg = 10.0 kΩ</text>
+<path d="M860 855 H1010" class="thin"/>
+
+<path d="M570 925 H650" class="thin"/>
+<text x="660" y="932" class="small">Rg OPEN — no ground branch</text>
+
+<path d="M980 855 H1040 M990 868 H1030 M1000 881 H1020" class="thin"/>
+<text x="1050" y="862" class="tiny">ground for Rg paths</text>
+<text x="82" y="970" class="tiny">Solid selector blade shows 1 V position; dashed blades show alternate switch positions.</text>
+
+<!-- Output meter -->
+<path d="M1080 405 H1150 V580" class="thin"/>
+<circle cx="1150" cy="640" r="54" fill="#f0fdf4" stroke="#334155" stroke-width="3"/>
+<text x="1117" y="647" class="label">DMM</text>
+<path d="M1150 694 V745" class="thin"/>
+<path d="M1120 745 H1180 M1130 758 H1170 M1140 771 H1160" class="thin"/>
+<text x="1215" y="635" class="small">Measure Vout relative</text>
+<text x="1215" y="663" class="small">to circuit ground.</text>
+
+<!-- Range table -->
+<rect x="1230" y="235" width="500" height="380" rx="14" class="panel"/>
+<text x="1260" y="280" class="label accent">Range plan (Rf = 10 kΩ)</text>
+<text x="1260" y="325" class="small" font-weight="700">Range</text>
+<text x="1370" y="325" class="small" font-weight="700">Gain</text>
+<text x="1480" y="325" class="small" font-weight="700">Rg</text>
+<path d="M1255 340 H1705" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1260" y="378" class="small">1 V</text><text x="1370" y="378" class="small">10</text><text x="1480" y="378" class="small">≈1.111 kΩ*</text>
+<text x="1260" y="425" class="small">2 V</text><text x="1370" y="425" class="small">5</text><text x="1480" y="425" class="small">2.50 kΩ trim</text>
+<text x="1260" y="472" class="small">5 V</text><text x="1370" y="472" class="small">2</text><text x="1480" y="472" class="small">10.0 kΩ</text>
+<text x="1260" y="519" class="small">10 V</text><text x="1370" y="519" class="small">1</text><text x="1480" y="519" class="small">Open</text>
+<path d="M1255 540 H1705" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1260" y="575" class="small">Ideal full-scale output: 10 V for every range.</text>
+<text x="1260" y="600" class="tiny">*Trim near 1.111 kΩ for gain 10.00.</text>
+
+<rect x="1230" y="680" width="500" height="215" rx="14" fill="#ecfeff" stroke="#67e8f9" stroke-width="2"/>
+<text x="1260" y="725" class="label">Non-inverting amplifier</text>
+<text x="1260" y="770" class="label">Av = 1 + (Rf / Rg)</text>
+<text x="1260" y="810" class="small">Vout = Av × Vin</text>
+<text x="1260" y="850" class="tiny">With Rg open, gain approaches 1 (follower).</text>
+<text x="1260" y="878" class="tiny">For inputs above 10 V, add a calculated divider.</text>
+<text x="70" y="1040" class="tiny">Proposed design drawing; not a Proteus project file or evidence of simulation / hardware testing.</text>
+</svg>
