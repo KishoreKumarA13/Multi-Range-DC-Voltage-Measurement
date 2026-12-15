@@ -59,7 +59,6 @@ A rotary selector chooses the gain-setting branch. In the 10 V range, the Rg bra
 | Feedback resistor Rf | 10 kΩ | 1 |
 | Range-setting Rg | ≈1.111 kΩ, 2.50 kΩ trim, 10 kΩ, open | 1 selector set |
 | Rotary selector switch | Four positions | 1 |
-| Input adjustment potentiometer RV5 | 1 kΩ in existing schematic | 1 |
 | Input resistor R2 | 15 kΩ in existing schematic | 1 |
 | Meter | Digital multimeter, 0–20 V DC range (as shown in photo) | 1 |
 | DC supply | ±15 V | 1 |
@@ -89,7 +88,7 @@ These readings belong to the original gain network and **do not validate the rev
 | 10 V | 1.000 V | 1.98 V | 2.00 V | 1.00% |
 | 13 V | 1.000 V | 1.77 V | 1.77 V | 1.13% |
 
-*Original records unavailable; the 1 V input is inferred from the gain, and the 13 V error cannot be reproduced from the rounded values.*
+\* Original records unavailable; the 1 V input is inferred from the gain, and the 13 V error cannot
 
 ## Revised validation plan
 
