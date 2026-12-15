@@ -16,9 +16,9 @@
 <text x="95" y="178" class="label">Proposed redesign: re-simulate and bench-test this circuit before claiming the revised ranges are validated.</text>
 
 <!-- Input and non-inverting amplifier -->
-<text x="80" y="330" class="label">DC input</text>
-<text x="80" y="360" class="small">Vin: 0–10 V maximum</text>
-<text x="80" y="390" class="tiny">Select within the chosen 1, 2, 5 or 10 V range.</text>
+<text x="80" y="300" class="label">DC input</text>
+<text x="80" y="332" class="small">Vin: 0–10 V maximum</text>
+<text x="80" y="440" class="tiny">Select within the chosen 1, 2, 5 or 10 V range.</text>
 <circle cx="200" cy="365" r="7" fill="#167d63"/>
 <path d="M200 365 H350" class="wire"/>
 <rect x="350" y="345" width="140" height="40" rx="5" class="part"/>
